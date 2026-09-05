@@ -93,7 +93,7 @@ struct HeartRateRangeChart: View {
 
 // MARK: - Accessibility
 
-extension HeartRateRangeChart: AXChartDescriptorRepresentable {
+extension HeartRateRangeChart: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         
         let dateStringConverter: ((Date) -> (String)) = { date in

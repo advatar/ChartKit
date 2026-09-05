@@ -110,7 +110,7 @@ struct AnimatedChart: View, Animatable {
 
 // MARK: - Accessibility
 
-extension AnimatedChart: AXChartDescriptorRepresentable {
+extension AnimatedChart: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let xAxis = AXNumericDataAxisDescriptor(title: "Position",
                                                 range: -1...1,

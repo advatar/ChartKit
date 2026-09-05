@@ -5,7 +5,7 @@
 import Charts
 import SwiftUI
 
-public struct ClinicalTrendChartPoint: Identifiable, Equatable {
+public struct ClinicalTrendChartPoint: Identifiable, Equatable, Sendable {
     public let id: String
     public let date: Date
     public let value: Double
@@ -19,7 +19,7 @@ public struct ClinicalTrendChartPoint: Identifiable, Equatable {
     }
 }
 
-public struct ClinicalTrendReferenceBand: Equatable {
+public struct ClinicalTrendReferenceBand: Equatable, Sendable {
     public let low: Double
     public let high: Double
 
@@ -29,7 +29,7 @@ public struct ClinicalTrendReferenceBand: Equatable {
     }
 }
 
-public enum ClinicalTrendXAxisLabelStyle {
+public enum ClinicalTrendXAxisLabelStyle: Sendable {
     case monthDay
     case month
     case year

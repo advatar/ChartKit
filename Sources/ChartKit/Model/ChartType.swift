@@ -221,7 +221,7 @@ enum ChartType: String, Identifiable, CaseIterable {
         overviewOrDetailView(isOverview: true)
     }
     
-    var chartDescriptor: AXChartDescriptor? {
+    @MainActor var chartDescriptor: AXChartDescriptor? {
         // This is necessary since we use images for preview/overview
         // TODO: Use protocol conformance to remove manual switch necessity
         switch self {

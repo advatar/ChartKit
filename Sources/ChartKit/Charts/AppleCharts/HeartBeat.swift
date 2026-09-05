@@ -120,7 +120,7 @@ struct HeartBeat: View {
 
 // MARK: - Accessibility
 
-extension HeartBeat: AXChartDescriptorRepresentable {
+extension HeartBeat: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let min = data.min() ?? 0.0
         let max = data.max() ?? 0.0

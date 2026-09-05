@@ -139,7 +139,7 @@ extension AccessibleGradientGrid {
     }
 }
 
-extension HeatMap: AXChartDescriptorRepresentable, AccessibleGradientGrid {
+extension HeatMap: @MainActor AXChartDescriptorRepresentable, @MainActor AccessibleGradientGrid {
     func makeChartDescriptor() -> AXChartDescriptor {
        
         // The general approach here is to create a Series for each category/bin/group/gradient

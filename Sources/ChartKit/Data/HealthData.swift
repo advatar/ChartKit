@@ -5,7 +5,7 @@
 import Foundation
 
 enum HealthData {
-	struct HeartRate: Identifiable {
+	struct HeartRate: Identifiable, Sendable {
 		let creationDate: Date
 		let min: Int
 		let max: Int
@@ -19,7 +19,7 @@ enum HealthData {
 }
 
 extension HealthData.HeartRate {
-	static var daily: [Self] = [
+	static let daily: [Self] = [
 		.init(creationDate: date(year: 2022, month: 6, day: 12, hour: 0, minutes: 1), min: 68, max: 68, average: 68),
 		.init(creationDate: date(year: 2022, month: 6, day: 12, hour: 0, minutes: 3), min: 70, max: 70, average: 70),
 		.init(creationDate: date(year: 2022, month: 6, day: 12, hour: 0, minutes: 8), min: 68, max: 68, average: 68),

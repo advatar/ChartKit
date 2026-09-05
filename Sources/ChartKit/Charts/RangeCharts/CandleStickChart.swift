@@ -160,7 +160,7 @@ struct CandleStickMark: ChartContent {
 
 // MARK: - Accessibility
 
-extension CandleStickChart: AXChartDescriptorRepresentable {
+extension CandleStickChart: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         
         let dateStringConverter: ((Date) -> (String)) = { date in

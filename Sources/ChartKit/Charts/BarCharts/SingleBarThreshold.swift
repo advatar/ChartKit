@@ -100,7 +100,7 @@ struct SingleBarThreshold: View {
 
 // MARK: - Accessibility
 
-extension SingleBarThreshold: AXChartDescriptorRepresentable {
+extension SingleBarThreshold: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forSalesSeries: data, saleThreshold: threshold)
     }

@@ -147,7 +147,7 @@ struct PyramidChart: View {
 // MARK: - Accessibility
 
 // TODO: This is virtually the same as TwoBarsOverview's chartDescriptor. Use a protocol?
-extension PyramidChart: AXChartDescriptorRepresentable {
+extension PyramidChart: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
 
         // Create a descriptor for each Series object

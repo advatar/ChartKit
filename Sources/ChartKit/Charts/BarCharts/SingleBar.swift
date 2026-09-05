@@ -78,7 +78,7 @@ struct SingleBar: View {
 
 // MARK: - Accessibility
 
-extension SingleBar: AXChartDescriptorRepresentable {
+extension SingleBar: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forSalesSeries: data)
     }

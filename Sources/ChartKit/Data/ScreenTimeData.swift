@@ -5,7 +5,7 @@
 import Foundation
 import Charts
 
-enum ScreenTimeCategory: String, Plottable {
+enum ScreenTimeCategory: String, Plottable, Sendable {
 	case social = "Social"
 	case entertainment = "Entertainment"
 	case productivityFinance = "Productivity & Finance"
@@ -25,7 +25,7 @@ enum ScreenTimeCategory: String, Plottable {
 	}
 }
 
-struct ScreenTimeValue: Identifiable {
+struct ScreenTimeValue: Identifiable, Sendable {
 	let valueDate: Date
 	let category: ScreenTimeCategory
 	var duration: TimeInterval
@@ -34,7 +34,7 @@ struct ScreenTimeValue: Identifiable {
 }
 
 extension ScreenTimeValue {
-	static var week: [ScreenTimeValue] = []
+	static let week: [ScreenTimeValue] = []
 		.appending(contentsOf: Self.monday)
 		.appending(contentsOf: Self.tuesday)
 		.appending(contentsOf: Self.wednesday)
@@ -43,7 +43,7 @@ extension ScreenTimeValue {
 		.appending(contentsOf: Self.saturday)
 		.appending(contentsOf: Self.sunday)
 
-	static var monday: [ScreenTimeValue] = [
+	static let monday: [ScreenTimeValue] = [
 		// 12 AM
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 20, hour: 00), category: .social, duration: 25*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 20, hour: 00), category: .other, duration: 33*60),
@@ -105,7 +105,7 @@ extension ScreenTimeValue {
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 20, hour: 23), category: .social, duration: 28*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 20, hour: 23), category: .productivityFinance, duration: 2*60),
 	]
-	static var tuesday: [ScreenTimeValue] = [
+	static let tuesday: [ScreenTimeValue] = [
 		// 12 AM
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 21, hour: 00), category: .social, duration: 5*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 21, hour: 00), category: .other, duration: 30),
@@ -155,7 +155,7 @@ extension ScreenTimeValue {
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 21, hour: 23), category: .entertainment, duration: 35*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 21, hour: 23), category: .other, duration: 8*60),
 	]
-	static var wednesday: [ScreenTimeValue] = [
+	static let wednesday: [ScreenTimeValue] = [
 		// 12 AM
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 22, hour: 00), category: .social, duration: 25*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 22, hour: 00), category: .other, duration: 33*60),
@@ -216,7 +216,7 @@ extension ScreenTimeValue {
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 22, hour: 23), category: .social, duration: 28*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 22, hour: 23), category: .productivityFinance, duration: 2*60),
 	]
-	static var thursday: [ScreenTimeValue] = [
+	static let thursday: [ScreenTimeValue] = [
 		// 12 AM
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 23, hour: 00), category: .social, duration: 25*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 23, hour: 00), category: .other, duration: 33*60),
@@ -278,7 +278,7 @@ extension ScreenTimeValue {
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 23, hour: 23), category: .social, duration: 28*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 23, hour: 23), category: .productivityFinance, duration: 2*60),
 	]
-	static var friday: [ScreenTimeValue] = [
+	static let friday: [ScreenTimeValue] = [
 		// 12 AM
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 24, hour: 00), category: .social, duration: 25*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 24, hour: 00), category: .other, duration: 33*60),
@@ -340,7 +340,7 @@ extension ScreenTimeValue {
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 24, hour: 23), category: .social, duration: 28*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 24, hour: 23), category: .productivityFinance, duration: 2*60),
 	]
-	static var saturday: [ScreenTimeValue] = [
+	static let saturday: [ScreenTimeValue] = [
 		// 12 AM
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 25, hour: 00), category: .social, duration: 25*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 25, hour: 00), category: .other, duration: 33*60),
@@ -402,7 +402,7 @@ extension ScreenTimeValue {
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 25, hour: 23), category: .social, duration: 28*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 25, hour: 23), category: .productivityFinance, duration: 2*60),
 	]
-	static var sunday: [ScreenTimeValue] = [
+	static let sunday: [ScreenTimeValue] = [
 		// 12 AM
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 26, hour: 00), category: .social, duration: 25*60),
 		ScreenTimeValue(valueDate: date(year: 2022, month: 06, day: 26, hour: 00), category: .other, duration: 33*60),

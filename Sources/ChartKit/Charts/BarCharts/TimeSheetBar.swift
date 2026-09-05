@@ -178,7 +178,7 @@ struct EventChart: View {
 
 // MARK: - Accessibility
 
-extension TimeSheetBar: AXChartDescriptorRepresentable {
+extension TimeSheetBar: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         
         let intervals = data.map {
@@ -225,7 +225,7 @@ extension TimeSheetBar: AXChartDescriptorRepresentable {
 
 // MARK: - Accessibility
 
-extension StackedArea: AXChartDescriptorRepresentable {
+extension StackedArea: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forLocationSeries: data)
     }

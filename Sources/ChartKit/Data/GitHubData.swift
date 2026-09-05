@@ -4,14 +4,14 @@
 
 import Foundation
 
-struct GitContribution: Identifiable {
+struct GitContribution: Identifiable, Sendable {
     let date: Date
     let level: Int
     let id = UUID()
 }
 
 enum GitHubData {
-    static var contributions = parseData()
+    static let contributions = parseData()
 
     static private func parseData() -> [GitContribution] {
         rawData

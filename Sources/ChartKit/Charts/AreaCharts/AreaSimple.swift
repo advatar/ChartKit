@@ -118,7 +118,7 @@ struct AreaSimple: View {
 
 // MARK: - Accessibility
 
-extension AreaSimple: AXChartDescriptorRepresentable {
+extension AreaSimple: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forSalesSeries: data)
     }

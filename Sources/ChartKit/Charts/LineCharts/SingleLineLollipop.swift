@@ -166,7 +166,7 @@ struct SingleLineLollipop: View {
 
 // MARK: - Accessibility
 
-extension SingleLineLollipop: AXChartDescriptorRepresentable {
+extension SingleLineLollipop: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forSalesSeries: data)
     }

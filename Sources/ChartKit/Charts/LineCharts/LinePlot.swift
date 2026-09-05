@@ -79,7 +79,7 @@ struct LinePlot: View {
 
 // MARK: - Accessibility
 
-extension LinePlot: AXChartDescriptorRepresentable {
+extension LinePlot: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let lineMin = linePoints.map(\.y).min() ?? 0
         let lineMax = linePoints.map(\.y).max() ?? 0

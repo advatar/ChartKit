@@ -88,7 +88,7 @@ struct RangeSimple: View {
 
 // MARK: - Accessibility
 
-extension RangeSimple: AXChartDescriptorRepresentable {
+extension RangeSimple: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         
         let dateStringConverter: ((Date) -> (String)) = { date in
