@@ -128,7 +128,7 @@ struct Arrow: ChartSymbolShape {
 
 // MARK: - Accessibility
 
-extension VectorField: AXChartDescriptorRepresentable {
+extension VectorField: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         
         // The general approach here is to create a Series for each angle based color

@@ -75,7 +75,7 @@ struct GitHubContributionsGraph: View {
 
 // MARK: - Accessibility
 
-extension GitHubContributionsGraph: AXChartDescriptorRepresentable {
+extension GitHubContributionsGraph: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let min = data.map(\.level).min() ?? 0
         let max = data.map(\.level).max() ?? 0

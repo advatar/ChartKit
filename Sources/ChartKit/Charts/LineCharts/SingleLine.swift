@@ -104,7 +104,7 @@ struct SingleLine: View {
 
 // MARK: - Accessibility
 
-extension SingleLine: AXChartDescriptorRepresentable {
+extension SingleLine: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forSalesSeries: data, isContinuous: true)
     }

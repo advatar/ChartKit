@@ -229,7 +229,7 @@ fileprivate extension ScreenTime {
     }
 }
 
-struct ScreenTimeChartDescriptor: AXChartDescriptorRepresentable {
+struct ScreenTimeChartDescriptor: @MainActor AXChartDescriptorRepresentable {
     
     /// A list of options to change the axis labels
     /// depending on whether the audio graph is for week or day data

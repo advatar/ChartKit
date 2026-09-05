@@ -48,7 +48,7 @@ struct MultiLine: View {
 
 // MARK: - Accessibility
 
-extension MultiLine: AXChartDescriptorRepresentable {
+extension MultiLine: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forLocationSeries: data)
     }

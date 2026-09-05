@@ -104,7 +104,7 @@ struct TwoBarsA11yLegend: View {
 
 // MARK: - Accessibility
 
-extension TwoBarsA11yLegend: AXChartDescriptorRepresentable {
+extension TwoBarsA11yLegend: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forLocationSeries: data)
     }

@@ -70,7 +70,7 @@ struct ScatterChart: View {
 
 // MARK: - Accessibility
 
-extension ScatterChart: AXChartDescriptorRepresentable {
+extension ScatterChart: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forLocationSeries: data)
     }

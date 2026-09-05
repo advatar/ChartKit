@@ -88,7 +88,7 @@ struct OneDimensionalBar: View {
 
 // MARK: - Accessibility
 
-extension OneDimensionalBar: AXChartDescriptorRepresentable {
+extension OneDimensionalBar: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let min = data.map(\.size).min() ?? 0
         let max = data.map(\.size).max() ?? 0

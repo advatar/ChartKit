@@ -172,7 +172,7 @@ struct GradientLine: View {
 
 // MARK: - Accessibility
 
-extension GradientLine: AXChartDescriptorRepresentable {
+extension GradientLine: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let min = data.map(\.uvIndex).min() ?? 0
         let max = data.map(\.uvIndex).max() ?? 0

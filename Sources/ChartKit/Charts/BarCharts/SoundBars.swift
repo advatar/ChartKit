@@ -89,7 +89,7 @@ struct SoundBars: View {
 
 // MARK: - Accessibility
 
-extension SoundBars: AXChartDescriptorRepresentable {
+extension SoundBars: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         let min = data.map(\.sample).min() ?? 0
         let max = data.map(\.sample).max() ?? 0

@@ -5,7 +5,7 @@
 import Charts
 import SwiftUI
 
-public struct HealthMetricChartPoint: Identifiable, Hashable {
+public struct HealthMetricChartPoint: Identifiable, Hashable, Sendable {
     public let id: Date
     public let date: Date
     public let value: Double
@@ -17,7 +17,7 @@ public struct HealthMetricChartPoint: Identifiable, Hashable {
     }
 }
 
-public enum HealthMetricChartStyle: Hashable {
+public enum HealthMetricChartStyle: Hashable, Sendable {
     case line
     case bar
 }

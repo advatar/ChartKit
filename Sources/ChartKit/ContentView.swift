@@ -130,7 +130,7 @@ public struct ChartGalleryView: View {
     }
 }
 
-struct AccessiblePreviewImage: View, AXChartDescriptorRepresentable {
+struct AccessiblePreviewImage: View, @MainActor AXChartDescriptorRepresentable {
     @State var id: String
     @State var image: XImage
     

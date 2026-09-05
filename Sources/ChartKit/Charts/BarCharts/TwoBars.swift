@@ -88,7 +88,7 @@ struct TwoBars: View {
 
 // MARK: - Accessibility
 
-extension TwoBars: AXChartDescriptorRepresentable {
+extension TwoBars: @MainActor AXChartDescriptorRepresentable {
     func makeChartDescriptor() -> AXChartDescriptor {
         AccessibilityHelpers.chartDescriptor(forLocationSeries: data)
     }
