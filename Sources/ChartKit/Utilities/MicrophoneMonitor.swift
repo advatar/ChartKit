@@ -1,4 +1,3 @@
-//
 // Copyright © 2022 ChartKit.
 // Open Source - MIT License
 
@@ -6,126 +5,94 @@ import Foundation
 import AVFoundation
 
 #if canImport(UIKit)
-class MicrophoneMonitor: ObservableObject {
-    private var audioRecorder: AVAudioRecorder?
-    private var timer: Timer?
+@MainActor
+final class MicrophoneMonitor: ObservableObject {
+    @Published private(set) var sample: Float?
+    @Published private(set) var isRequested = false
+    private var monitoring: Task<Void, Never>?
+    private var recorder: AVAudioRecorder?
+    private var output: URL?
+    private let requestPermission: @MainActor () async -> Bool
 
-    @Published public var sample: Float
-    var onUpdate: (() -> Void) = {} {
-        didSet {
-            // This should only be run once,
-            // i.e when the SoundBars chart is first loaded
-            startMonitoring()
+    init(requestPermission: @escaping @MainActor () async -> Bool = {
+        if #available(iOS 17, *) {
+            return await AVAudioApplication.requestRecordPermission()
         }
+        return await withCheckedContinuation { continuation in
+            AVAudioSession.sharedInstance().requestRecordPermission { granted in
+                continuation.resume(returning: granted)
+            }
+        }
+    }) {
+        self.requestPermission = requestPermission
     }
 
-    init() {
-        self.sample = .zero
-
-        let audioSession = AVAudioSession.sharedInstance()
-        if audioSession.recordPermission != .granted {
-            audioSession.requestRecordPermission { isGranted in
-                if !isGranted {
+    func toggle() {
+        if isRequested {
+            stopMonitoring()
+            return
+        }
+        isRequested = true
+        let requestPermission = self.requestPermission
+        monitoring = Task { [weak self] in
+            guard !Task.isCancelled else { return }
+            let granted = await requestPermission()
+            guard !Task.isCancelled else { return }
+            guard granted, self?.startRecording() == true else {
+                self?.stopMonitoring()
+                return
+            }
+            while !Task.isCancelled {
+                do {
+                    try await Task.sleep(for: .milliseconds(100))
+                } catch {
                     return
                 }
+                guard let self, let recorder = self.recorder, recorder.isRecording else {
+                    self?.stopMonitoring()
+                    return
+                }
+                recorder.updateMeters()
+                let power = recorder.averagePower(forChannel: 0)
+                let floor: Float = -80
+                let minimum = pow(10, floor * 0.05)
+                self.sample = power < floor ? 0 : power >= 0 ? 1 :
+                    sqrt((pow(10, power * 0.05) - minimum) / (1 - minimum)) * 2
             }
         }
+    }
 
-        let url = URL(fileURLWithPath: NSTemporaryDirectory().appending("tmp.caf"))
-        let recorderSettings: [String: Any] = [
-            AVFormatIDKey: NSNumber(value: kAudioFormatAppleLossless),
-            AVSampleRateKey: 44100.0,
-            AVNumberOfChannelsKey: 1,
-            AVEncoderAudioQualityKey: AVAudioQuality.min.rawValue
-        ]
-
+    private func startRecording() -> Bool {
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString).appendingPathExtension("caf")
+        output = url
         do {
-            audioRecorder = try AVAudioRecorder(url: url, settings: recorderSettings)
-            try audioSession.setCategory(.record, mode: .measurement, options: [])
+            try AVAudioSession.sharedInstance().setCategory(.record, mode: .measurement)
+            let recorder = try AVAudioRecorder(url: url, settings: [
+                AVFormatIDKey: kAudioFormatAppleLossless,
+                AVSampleRateKey: 44100,
+                AVNumberOfChannelsKey: 1,
+                AVEncoderAudioQualityKey: AVAudioQuality.min.rawValue
+            ])
+            self.recorder = recorder
+            recorder.isMeteringEnabled = true
+            return recorder.record()
         } catch {
-            print(error.localizedDescription)
+            return false
         }
     }
 
-    private var generatedTimer: Timer {
-
-        // If there is a timer retained, do not create a new one
-        if let timer = timer { return timer }
-        
-       return  Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] timer in
-            
-            guard let self = self else { return }
-            
-            self.audioRecorder?.updateMeters()
-            let averagePower = self.audioRecorder?.averagePower(forChannel: 0) ?? -100
-            let minDecibels: Float = -80.0
-
-            if averagePower < minDecibels {
-                self.sample = 0
-            } else if averagePower >= 0 {
-                self.sample = 1
-            } else {
-                let minAmp = pow(10.0, minDecibels * 0.05)
-                let inverse = 1.0/(1.0 - minAmp)
-                let amp = pow(10.0, averagePower * 0.05)
-                let adjAmp = (amp - minAmp) * inverse
-                let level = powf(Float(adjAmp), 1.0 / 2.0) * 2
-
-                self.sample = level
-            }
-            
-            // A sanity check to stop the chart fromo scrolling if we're not recording
-            if self.audioRecorder?.isRecording ?? false {
-                self.onUpdate()
-            }
-        }
-    }
-    
-    private func startMonitoring() {
-        guard let audioRecorder = audioRecorder else { return }
-        audioRecorder.isMeteringEnabled = true
-        audioRecorder.record()
-        timer = generatedTimer
-    }
-
-    deinit {
-        timer?.invalidate()
-        audioRecorder?.stop()
-    }
-    
-    // MARK: - External methods
-    
     func stopMonitoring() {
-        guard
-            let recorder = audioRecorder,
-            recorder.isRecording
-        else { return }
-        
-        timer?.invalidate()
-        recorder.stop()
-        timer = nil
-    }
-    
-    func resumeMonitoring() {
-        guard
-            let recorder = audioRecorder,
-            !recorder.isRecording
-        else { return }
-        
-        recorder.record()
-        timer = generatedTimer
-    }
-    
-    func toggle() {
-        guard
-            let recorder = audioRecorder else { return }
-        
-        if recorder.isRecording {
-            stopMonitoring()
-        } else {
-            resumeMonitoring()
+        monitoring?.cancel()
+        monitoring = nil
+        recorder?.stop()
+        recorder = nil
+        if let output {
+            try? FileManager.default.removeItem(at: output)
         }
+        output = nil
+        sample = nil
+        isRequested = false
     }
-    
 }
 #endif

@@ -9,7 +9,8 @@ import Charts
 struct SoundBars: View {
     var isOverview: Bool
 
-    @ObservedObject private var mic = MicrophoneMonitor()
+    @Environment(\.scenePhase) private var scenePhase
+    @StateObject private var mic = MicrophoneMonitor()
     @State private var data: [Sample] = Sample.overviewSample
 
     var body: some View {
@@ -28,7 +29,7 @@ struct SoundBars: View {
                         Button {
                             mic.toggle()
                         } label: {
-                            Text("Toggle Recorder")
+                            Text(mic.isRequested ? "Stop Metering" : "Start Metering")
                         }
 
                     }
@@ -38,16 +39,16 @@ struct SoundBars: View {
                 }
             }
             .navigationBarTitle(ChartType.soundBar.title, displayMode: .inline)
-            .onAppear {
-                mic.resumeMonitoring()
-                mic.onUpdate = {
-                    withAnimation {
-                        data.append(Sample(sample: mic.sample))
-                        if data.count > 30 {
-                            data.removeFirst()
-                        }
+            .onReceive(mic.$sample.compactMap { $0 }) { sample in
+                withAnimation {
+                    data.append(Sample(sample: sample))
+                    if data.count > 30 {
+                        data.removeFirst()
                     }
                 }
+            }
+            .onChange(of: scenePhase) { phase in
+                if phase == .background { mic.stopMonitoring() }
             }
             .onDisappear {
                 mic.stopMonitoring()

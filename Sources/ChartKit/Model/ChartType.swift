@@ -217,6 +217,7 @@ enum ChartType: String, Identifiable, CaseIterable {
         }
     }
 
+    @MainActor
     var view: some View {
         overviewOrDetailView(isOverview: true)
     }
@@ -283,11 +284,13 @@ enum ChartType: String, Identifiable, CaseIterable {
         }
     }
 
+    @MainActor
     var detailView: some View {
         overviewOrDetailView(isOverview: false)
     }
 
     @ViewBuilder
+    @MainActor
     private func overviewOrDetailView(isOverview: Bool) -> some View {
         switch self {
         case .oneDimensionalBar:

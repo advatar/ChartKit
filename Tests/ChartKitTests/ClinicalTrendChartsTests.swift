@@ -27,6 +27,7 @@ final class ClinicalTrendChartsTests: XCTestCase {
     }
 
     @available(iOS 17.0, macOS 14.0, *)
+    @MainActor
     func testClinicalMetricTrendChartAcceptsHistoricalPointsAndReferenceBand() {
         let start = Date(timeIntervalSinceReferenceDate: 1_000)
         let points = [

@@ -1,5 +1,9 @@
 # ChartKit status
 
+## Sound chart lifecycle (#16)
+
+Chart previews are passive. Metering requires an explicit action and stops on dismissal or background. The immediate-exit case reproduced a permission request after cancellation and passed with the guard in place. Six Mac Catalyst cases passed and the iOS simulator XCTest bundle linked.
+
 ## Swift 6 PortableHealthKit dependency
 
 - [x] [#15](https://github.com/advatar/ChartKit/issues/15) Make sample datasets immutable and their value models Sendable.
