@@ -1,5 +1,9 @@
 # ChartKit status
 
+## Sound chart lifecycle (#16)
+
+Make chart construction passive, require explicit metering, and retire pending consent and active recording when the detail view disappears.
+
 ## Swift 6 PortableHealthKit dependency
 
 - [x] [#15](https://github.com/advatar/ChartKit/issues/15) Make sample datasets immutable and their value models Sendable.
