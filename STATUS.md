@@ -2,7 +2,7 @@
 
 ## Sound chart lifecycle (#16)
 
-Make chart construction passive, require explicit metering, and retire pending consent and active recording when the detail view disappears.
+Chart previews are passive. Metering requires an explicit action and stops on dismissal or background. The immediate-exit case reproduced a permission request after cancellation and passed with the guard in place. Six Mac Catalyst cases passed and the iOS simulator XCTest bundle linked.
 
 ## Swift 6 PortableHealthKit dependency
 

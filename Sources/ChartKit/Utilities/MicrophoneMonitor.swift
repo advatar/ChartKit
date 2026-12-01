@@ -35,6 +35,7 @@ final class MicrophoneMonitor: ObservableObject {
         isRequested = true
         let requestPermission = self.requestPermission
         monitoring = Task { [weak self] in
+            guard !Task.isCancelled else { return }
             let granted = await requestPermission()
             guard !Task.isCancelled else { return }
             guard granted, self?.startRecording() == true else {

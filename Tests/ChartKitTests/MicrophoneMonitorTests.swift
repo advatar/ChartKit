@@ -23,6 +23,18 @@ final class MicrophoneMonitorTests: XCTestCase {
         observation.cancel()
     }
 
+    func testImmediateExitNeverStartsThePermissionRequest() async {
+        let stalePrompt = expectation(description: "requested consent after exit")
+        stalePrompt.isInverted = true
+        let monitor = MicrophoneMonitor {
+            stalePrompt.fulfill()
+            return false
+        }
+        monitor.toggle()
+        monitor.stopMonitoring()
+        await fulfillment(of: [stalePrompt], timeout: 0.1)
+    }
+
     func testStoppingBeforePermissionResolvesRetiresRequest() async {
         let pending = expectation(description: "waiting for recording consent")
         var permission: CheckedContinuation<Bool, Never>?
